@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sport-Tage">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Sport-Tage</title>
+<style>
+:root {
+  --bg: #000000;
+  --card: #111113;
+  --card2: #1a1a1d;
+  --line: #26262a;
+  --empty: #1f1f22;
+  --future: #0d0d0f;
+  --text: #ffffff;
+  --text2: #8e8e93;
+  --text3: #48484a;
+  --accent: #ff9f0a;
+  --danger: #ff6961;
+  --r: 22px;
+  --tile-r: 28%;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  -webkit-user-select: none; user-select: none;
+  touch-action: manipulation;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:active { transform: scale(0.96); }
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+/* Kopf */
+header { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 18px; }
+header h1 { font-size: 34px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+header .sub { color: var(--text2); font-size: 15px; font-weight: 600; margin-top: 2px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--card2); display: grid; place-items: center; }
+.icon-btn svg { width: 22px; height: 22px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Layout */
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 380px 1fr; align-items: start; }
+  .wide { grid-column: 1 / -1; }
+}
+.col { display: grid; gap: 16px; min-width: 0; }
+.card { background: var(--card); border-radius: var(--r); padding: 20px; min-width: 0; }
+.label { font-size: 12px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.6px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+/* Serie */
+.streak { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; }
+.streak .n { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+.streak .u { font-size: 22px; font-weight: 700; color: var(--text2); }
+.flame { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.goal { margin-top: 18px; }
+.goalbar { display: flex; gap: 6px; margin-top: 8px; }
+.goalbar i { flex: 1; height: 8px; border-radius: 4px; background: var(--card2); }
+.goalbar i.on { background: var(--accent); }
+.goaltext { font-size: 14px; font-weight: 600; color: var(--text2); margin-top: 8px; }
+
+/* Kacheln */
+.tile { aspect-ratio: 1; border-radius: var(--tile-r); background: var(--empty); position: relative; }
+.tile.future { background: var(--future); }
+.tile.today { box-shadow: inset 0 0 0 2px #fff; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 18px; }
+.week .d { text-align: center; font-size: 12px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+.week .d.now { color: var(--text); }
+.week .tile { display: grid; place-items: center; font-size: 15px; font-weight: 800; color: rgba(0,0,0,.65); }
+
+/* Eintragen */
+.sports { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.sbtn { display: flex; align-items: center; gap: 10px; padding: 14px 14px; border-radius: 16px; background: var(--card2); font-size: 16px; font-weight: 700; text-align: left; min-height: 56px; }
+.sbtn .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.sbtn .cnt { margin-left: auto; font-size: 14px; font-weight: 800; padding: 2px 9px; border-radius: 10px; color: #000; }
+.sbtn.on { color: #000; }
+.sbtn.on .dot { background: rgba(0,0,0,.35) !important; }
+.sbtn.on .cnt { background: rgba(0,0,0,.18); }
+.sbtn.more { color: var(--text2); justify-content: center; grid-column: 1 / -1; min-height: 48px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; min-height: 34px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; border-radius: 17px; background: var(--card2); font-size: 14px; font-weight: 700; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+.chip .x { width: 20px; height: 20px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: 13px; color: var(--text2); line-height: 1; }
+.empty-hint { color: var(--text3); font-size: 14px; font-weight: 600; padding: 7px 0; }
+
+/* Kalender */
+.nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.nav h2 { font-size: 22px; font-weight: 800; margin: 0; }
+.nav .arrows { display: flex; gap: 8px; }
+.nav .arrows button { width: 40px; height: 40px; border-radius: 50%; background: var(--card2); font-size: 20px; font-weight: 700; display: grid; place-items: center; }
+.nav .arrows button:disabled { opacity: .3; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 640px; margin: 0 auto; }
+.cal .h { text-align: center; font-size: 12px; font-weight: 700; color: var(--text2); padding-bottom: 4px; }
+.cal .tile { font-size: 17px; font-weight: 800; color: #d1d1d6; padding: 8px 0 0 10px; text-align: left; width: 100%; }
+.cal .tile.has { color: rgba(0,0,0,.72); }
+.cal .tile.future { color: var(--text3); }
+.cal .tile .n { position: absolute; right: 9px; bottom: 7px; font-size: 13px; font-weight: 900; }
+.cal .tile.sel { box-shadow: inset 0 0 0 3px var(--accent); }
+.cal .blank { aspect-ratio: 1; }
+.editor { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.editor h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.done-btn { padding: 8px 14px; border-radius: 12px; background: var(--card2); font-size: 14px; font-weight: 700; color: var(--text2); }
+.cal-hint { margin-top: 14px; color: var(--text3); font-size: 14px; font-weight: 600; }
+.summary { color: var(--text2); font-size: 14px; font-weight: 600; }
+
+/* Jahr */
+.yearwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+.year { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: 16px repeat(7, auto); gap: 3px; min-width: 620px; }
+.year .m { font-size: 11px; font-weight: 700; color: var(--text2); white-space: nowrap; overflow: visible; }
+.year .tile { border-radius: 26%; }
+.year .tile.today { box-shadow: inset 0 0 0 1.5px #fff; }
+.year .gap { aspect-ratio: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #c7c7cc; }
+.legend i { width: 11px; height: 11px; border-radius: 3.5px; }
+
+/* Kennzahlen */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--card2); border-radius: 16px; padding: 14px 16px; }
+.kpi .v { font-size: 30px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
+.kpi .v small { font-size: 15px; color: var(--text2); font-weight: 700; margin-left: 4px; letter-spacing: 0; }
+.section { margin-top: 22px; }
+.bars { display: grid; gap: 10px; margin-top: 12px; }
+.bar { display: grid; grid-template-columns: 130px 1fr 44px; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.bar .t { height: 10px; border-radius: 5px; background: var(--card2); overflow: hidden; }
+.bar .t i { display: block; height: 100%; border-radius: 5px; }
+.bar .v { text-align: right; font-weight: 800; color: #d1d1d6; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; align-items: end; height: 170px; margin-top: 12px; }
+.months .c { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; position: relative; background: var(--card2); border-radius: 8px; overflow: hidden; }
+.months .c i { display: block; width: 100%; }
+.months .c b { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.mlabels { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin-top: 6px; }
+.mlabels span { text-align: center; font-size: 11px; font-weight: 700; color: var(--text2); }
+.years { margin-top: 12px; display: grid; gap: 8px; }
+.yrow { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; background: var(--card2); border-radius: 14px; text-align: left; width: 100%; }
+.yrow b { font-size: 18px; }
+.yrow span { font-size: 13px; color: var(--text2); font-weight: 600; }
+
+/* Sheet */
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; z-index: 10; align-items: center; justify-content: center; padding: 20px; }
+.sheet-bg.show { display: flex; }
+.sheet { background: #141416; border-radius: 26px; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 22px; -webkit-overflow-scrolling: touch; }
+.sheet h2 { margin: 0 0 4px; font-size: 24px; font-weight: 800; }
+.sheet .close { float: right; }
+.list { display: grid; gap: 8px; margin-top: 14px; }
+.item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card2); border-radius: 14px; width: 100%; text-align: left; font-size: 16px; font-weight: 700; }
+.item .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.item .grow { flex: 1; }
+.item input[type=text] { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--text); font: inherit; outline: none; -webkit-user-select: text; user-select: text; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; flex: none; position: relative; overflow: hidden; }
+.swatch input { position: absolute; inset: -10px; width: 60px; height: 60px; opacity: 0; }
+.palette { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; padding: 4px 2px 8px; }
+.palette button { aspect-ratio: 1; border-radius: 50%; }
+.palette button.on { box-shadow: 0 0 0 3px #141416, 0 0 0 5px #fff; }
+.toggle { padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: 800; background: var(--line); color: var(--text2); white-space: nowrap; }
+.toggle.on { background: var(--accent); color: #000; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--card2); border-radius: 12px; padding: 3px; gap: 3px; margin-top: 8px; }
+.seg button { padding: 9px 4px; border-radius: 9px; font-size: 14px; font-weight: 700; color: var(--text2); }
+.seg button.on { background: #3a3a3e; color: #fff; }
+.setting { margin-top: 20px; }
+.btn { display: block; width: 100%; padding: 14px; border-radius: 14px; background: var(--card2); font-size: 16px; font-weight: 700; text-align: center; margin-top: 8px; }
+.btn.accent { background: var(--accent); color: #000; }
+.btn.danger { color: var(--danger); }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: #2c2c2e; padding: 12px 18px; border-radius: 16px; font-size: 15px; font-weight: 700; opacity: 0; transition: .25s; pointer-events: none; z-index: 20; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Sport-Tage</h1>
+      <div class="sub" id="today-label"></div>
+    </div>
+    <button class="icon-btn" id="open-settings" aria-label="Einstellungen">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" id="hero"></section>
+      <section class="card" id="today"></section>
+    </div>
+    <div class="col">
+      <section class="card" id="calendar"></section>
+    </div>
+    <section class="card wide" id="year"></section>
+    <section class="card wide" id="stats"></section>
+  </div>
+</div>
+
+<div class="sheet-bg" id="sheet-bg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict"
+
+// ───────── Daten ─────────
+const STORE_KEY = "sport-tage-v1"
+const IMPORT = {"2025-08-20":"s","2025-08-26":"g","2025-08-27":"s","2025-08-31":"g","2025-09-01":"g","2025-09-03":"sg","2025-09-05":"g","2025-09-06":"g","2025-09-08":"g","2025-09-09":"g","2025-09-10":"s","2025-09-11":"g","2025-09-14":"g","2025-09-16":"g","2025-09-17":"sg","2025-09-20":"g","2025-09-21":"g","2025-09-23":"g","2025-09-24":"sg","2025-09-25":"g","2025-09-26":"g","2025-09-28":"g","2025-09-29":"g","2025-10-01":"sg","2025-10-05":"g","2025-10-06":"g","2025-10-08":"sg","2025-10-10":"g","2025-10-11":"g","2025-10-13":"g","2025-10-14":"g","2025-10-16":"g","2025-10-17":"g","2025-10-19":"g","2025-10-20":"g","2025-10-22":"g","2025-10-23":"g","2025-10-25":"g","2025-10-26":"g","2025-10-28":"g","2025-10-29":"sg","2025-10-31":"g","2025-11-02":"g","2025-11-03":"g","2025-11-05":"sg","2025-11-06":"g","2025-11-08":"g","2025-11-09":"g","2025-11-11":"g","2025-11-12":"sg","2025-11-14":"g","2025-11-16":"g","2025-11-17":"g","2025-11-18":"g","2025-11-19":"s","2025-11-21":"g","2025-11-22":"g","2025-11-23":"g","2025-11-24":"g","2025-11-25":"g","2025-11-26":"s","2025-11-27":"g","2025-11-28":"g","2025-11-29":"g","2025-12-01":"g","2025-12-02":"g","2025-12-03":"s","2025-12-04":"g","2025-12-05":"g","2025-12-06":"g","2025-12-08":"g","2025-12-10":"sg","2025-12-11":"g","2025-12-13":"g","2025-12-14":"g","2025-12-15":"g","2025-12-16":"g","2025-12-17":"sg","2025-12-18":"g","2025-12-19":"g","2025-12-20":"g","2025-12-23":"g","2025-12-24":"g","2025-12-26":"g","2026-01-03":"g","2026-01-04":"g","2026-01-06":"g","2026-01-07":"sg","2026-01-09":"g","2026-01-10":"g","2026-01-12":"g","2026-01-13":"g","2026-01-14":"sg","2026-01-16":"g","2026-01-18":"g","2026-01-19":"g","2026-01-21":"sg","2026-01-22":"g","2026-01-24":"g","2026-01-26":"g","2026-01-28":"sg","2026-01-30":"g","2026-01-31":"g","2026-02-01":"g","2026-02-02":"g","2026-02-03":"g","2026-02-04":"s","2026-02-05":"g","2026-02-06":"g","2026-02-11":"s","2026-02-12":"g","2026-02-14":"g","2026-02-15":"g","2026-02-17":"g","2026-02-18":"sg","2026-02-20":"g","2026-02-21":"g","2026-02-23":"gr","2026-02-24":"r","2026-02-25":"sg","2026-02-26":"gr","2026-02-27":"g","2026-02-28":"g","2026-03-01":"g","2026-03-02":"r","2026-03-03":"gr","2026-03-04":"sg","2026-03-05":"g","2026-03-07":"g","2026-03-09":"g","2026-03-11":"s","2026-03-12":"g","2026-03-13":"g","2026-03-15":"g","2026-03-16":"g","2026-03-17":"r","2026-03-18":"s","2026-03-19":"gr","2026-03-20":"g","2026-03-22":"g","2026-03-24":"g","2026-03-25":"g","2026-03-28":"g","2026-03-29":"g","2026-03-31":"g","2026-04-02":"g","2026-04-04":"g","2026-04-05":"g","2026-04-08":"sg","2026-04-09":"g","2026-04-11":"g","2026-04-13":"g","2026-04-15":"sg","2026-04-16":"g","2026-04-19":"g","2026-04-21":"g","2026-04-22":"s","2026-04-23":"g","2026-04-24":"g","2026-04-25":"g","2026-04-29":"s","2026-04-30":"g","2026-05-02":"g","2026-05-03":"r","2026-05-04":"g","2026-05-05":"r","2026-05-06":"sg","2026-05-07":"r","2026-05-09":"g","2026-05-11":"g","2026-05-13":"s","2026-05-14":"r","2026-05-17":"g","2026-05-19":"g","2026-05-20":"sg","2026-05-22":"g","2026-05-24":"g","2026-05-25":"r","2026-05-26":"g","2026-05-27":"s","2026-05-28":"g","2026-05-30":"g","2026-06-01":"g","2026-06-03":"sr","2026-06-05":"g","2026-06-07":"r","2026-06-08":"g","2026-06-10":"sgr","2026-06-13":"g","2026-06-14":"g","2026-06-17":"s","2026-06-24":"s","2026-06-27":"g","2026-07-01":"s","2026-07-02":"g","2026-07-14":"g","2026-07-22":"g","2026-07-24":"gr","2026-07-28":"g","2026-07-31":"g","2026-08-02":"g","2026-08-04":"g","2026-08-06":"g","2026-08-08":"g","2026-08-10":"g","2026-08-12":"g","2026-08-14":"g","2026-08-17":"sg","2026-08-19":"sg","2026-08-21":"g","2026-08-24":"sg","2026-08-26":"sg","2026-08-27":"r","2026-08-28":"g","2026-08-30":"r","2026-08-31":"sg","2026-09-02":"sg","2026-09-05":"g","2026-09-07":"sr","2026-09-08":"g","2026-09-09":"s","2026-09-10":"g","2026-09-11":"r","2026-09-12":"g","2026-09-13":"r","2026-09-14":"s","2026-09-15":"gr","2026-09-16":"s","2026-09-17":"g","2026-09-18":"r","2026-09-20":"g","2026-09-21":"sr","2026-09-23":"sg","2026-09-25":"g","2026-09-27":"r","2026-09-28":"s","2026-09-29":"g","2026-09-30":"s","2026-10-03":"g","2026-10-05":"s","2026-10-06":"g","2026-10-07":"s","2026-10-10":"g","2026-10-13":"g","2026-10-16":"g","2026-10-17":"r","2026-10-19":"gr","2026-10-22":"g","2026-10-24":"rr","2026-10-25":"g","2026-10-26":"sr","2026-10-27":"g","2026-10-28":"s","2026-10-31":"g","2026-11-02":"s","2026-11-04":"sg","2026-11-07":"g","2026-11-09":"s","2026-11-10":"g","2026-11-11":"s","2026-11-13":"g","2026-11-16":"sr","2026-11-17":"g","2026-11-18":"s","2026-11-20":"g","2026-11-23":"s","2026-11-25":"s","2026-11-26":"g","2026-11-27":"r","2026-11-29":"r","2026-11-30":"s","2026-12-01":"g","2026-12-02":"s","2026-12-05":"g","2026-12-07":"s","2026-12-09":"s","2026-12-10":"g","2026-12-14":"sg","2026-12-16":"s"}
+const DEFAULT_SPORTS = [
+  { id: "s", name: "Sportunterricht", color: "#2DD4BF", button: true },
+  { id: "v", name: "Volleyball", color: "#FACC15", button: true },
+  { id: "g", name: "Gym", color: "#A78BFA", button: true },
+  { id: "r", name: "Laufen", color: "#F472B6", button: true },
+]
+// Frühere Sportarten aus der Scriptable-Version (nur falls schon Einträge existieren)
+const LEGACY = { o: ["Sonstiges", "#A1A1AA"], b: ["Bouldern", "#FDBA74"], w: ["Schwimmen", "#38BDF8"], c: ["Radfahren", "#A3E635"],
+  f: ["Fußball", "#F87171"], t: ["Tennis", "#E5E7EB"], y: ["Yoga", "#FDA4AF"], h: ["Wandern", "#D6B38A"] }
+const PALETTE = ["#F87171", "#FB923C", "#FBBF24", "#FACC15", "#A3E635", "#4ADE80", "#34D399", "#2DD4BF", "#22D3EE",
+  "#38BDF8", "#60A5FA", "#818CF8", "#A78BFA", "#C084FC", "#E879F9", "#F472B6", "#FB7185", "#E5E7EB"]
+const THEMES = { black: ["Schwarz", "#000000"], gray: ["Grau", "#0f0f12"], navy: ["Nachtblau", "#0a1020"], plum: ["Aubergine", "#130b1c"] }
+const TILES = { round: ["Rund", "28%"], square: ["Eckig", "12%"], circle: ["Kreis", "50%"] }
+const MAX_PER_DAY = 6
+
+function defaults() {
+  return { version: 1, days: { ...IMPORT }, sports: DEFAULT_SPORTS.map(s => ({ ...s })), goal: 3, theme: "black", tile: "round", accent: "#FF9F0A" }
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY)
+    if (raw) return { ...defaults(), ...JSON.parse(raw) }
+  } catch (e) { }
+  return defaults()
+}
+let S = load()
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify(S)) }
+
+function sport(id) {
+  const s = S.sports.find(x => x.id === id)
+  if (s) return s
+  const l = LEGACY[id] || LEGACY.o
+  return { id, name: l[0], color: l[1], button: false, legacy: true }
+}
+function order(id) { const i = S.sports.findIndex(x => x.id === id); return i < 0 ? 99 : i }
+function sorted(e) { return [...(e || "")].sort((a, b) => order(a) - order(b)) }
+function usage() {
+  const u = {}
+  Object.values(S.days).forEach(e => [...e].forEach(id => { u[id] = (u[id] || 0) + 1 }))
+  return u
+}
+// Alle Sportarten, die angezeigt werden: eigene + frühere, die benutzt wurden
+function allSports() {
+  const u = usage()
+  const legacy = Object.keys(u).filter(id => !S.sports.some(s => s.id === id)).map(sport)
+  return [...S.sports, ...legacy]
+}
+
+// ───────── Datum ─────────
+const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+const MONTH_NAMES = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+const WD = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+const WD_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+const pad = n => String(n).padStart(2, "0")
+const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const fromKey = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d) }
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
+const wdi = d => (d.getDay() + 6) % 7
+const weekStart = d => addDays(d, -wdi(d))
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()) }
+const longDate = d => `${WD_LONG[wdi(d)]}, ${d.getDate()}. ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
+
+// ───────── Auswertung ─────────
+function count(k) { return (S.days[k] || "").length }
+function weekDaysDone(ws) { let n = 0; for (let i = 0; i < 7; i++) if (count(key(addDays(ws, i)))) n++; return n }
+function weekStreak() {
+  const keys = Object.keys(S.days).filter(k => S.days[k]).sort()
+  if (!keys.length) return 0
+  const first = weekStart(fromKey(keys[0]))
+  const cur = weekStart(today())
+  let n = weekDaysDone(cur) >= S.goal ? 1 : 0
+  for (let ws = addDays(cur, -7); ws >= first; ws = addDays(ws, -7)) {
+    if (weekDaysDone(ws) >= S.goal) n++
+    else break
+  }
+  return n
+}
+function bestWeekStreak() {
+  const keys = Object.keys(S.days).filter(k => S.days[k]).sort()
+  if (!keys.length) return 0
+  const cur = weekStart(today())
+  let run = 0, best = 0
+  for (let ws = weekStart(fromKey(keys[0])); ws <= cur; ws = addDays(ws, 7)) {
+    if (weekDaysDone(ws) >= S.goal) { run++; best = Math.max(best, run) }
+    else if (ws < cur) run = 0
+  }
+  return best
+}
+function yearStats(y) {
+  const p = `${y}-`
+  const keys = Object.keys(S.days).filter(k => k.startsWith(p) && S.days[k])
+  const bySport = {}, byMonth = [...Array(12)].map(() => ({})), byWd = [0, 0, 0, 0, 0, 0, 0]
+  let sessions = 0
+  keys.forEach(k => {
+    const d = fromKey(k)
+    byWd[wdi(d)]++
+    ;[...S.days[k]].forEach(id => {
+      sessions++
+      bySport[id] = (bySport[id] || 0) + 1
+      byMonth[d.getMonth()][id] = (byMonth[d.getMonth()][id] || 0) + 1
+    })
+  })
+  return { days: keys.length, sessions, bySport, byMonth, byWd }
+}
+
+// Hintergrund einer Kachel: Streifen in den Sportfarben
+function tileStyle(e) {
+  const ids = sorted(e)
+  if (!ids.length) return ""
+  if (ids.length === 1) return `background:${sport(ids[0]).color}`
+  const step = 100 / ids.length
+  const stops = ids.map((id, i) => `${sport(id).color} ${i * step}% ${(i + 1) * step}%`).join(",")
+  return `background:linear-gradient(90deg,${stops})`
+}
+function entriesText(e) {
+  if (!e) return "noch nichts"
+  const c = {}
+  sorted(e).forEach(id => { c[id] = (c[id] || 0) + 1 })
+  return Object.entries(c).map(([id, n]) => (n > 1 ? `${n}× ` : "") + sport(id).name).join(", ")
+}
+
+// ───────── Ansicht-Zustand ─────────
+const T0 = today()
+let view = { y: T0.getFullYear(), m: T0.getMonth(), sel: key(T0), year: T0.getFullYear() }
+
+// ───────── Aktionen ─────────
+function add(k, id) {
+  const e = S.days[k] || ""
+  if (e.length >= MAX_PER_DAY) return toast(`Maximal ${MAX_PER_DAY} Einheiten pro Tag`)
+  S.days[k] = e + id
+  save(); render()
+  toast(`${sport(id).name} eingetragen ✓`)
+}
+function removeAt(k, idx) {
+  const arr = sorted(S.days[k])
+  arr.splice(idx, 1)
+  if (arr.length) S.days[k] = arr.join(""); else delete S.days[k]
+  save(); render()
+}
+
+let toastTimer
+function toast(text) {
+  const t = document.getElementById("toast")
+  t.textContent = text
+  t.classList.add("show")
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1600)
+}
+
+// ───────── Bausteine ─────────
+const FLAME = c => `<svg class="flame" viewBox="0 0 24 24"><path fill="${c}" d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.2 1-3.8 2.2-5 .2 1.6 1 2.8 2.3 3.2C11 8.5 11 5 12 2z"/></svg>`
+
+function sportButtons(k, withMore) {
+  const e = S.days[k] || ""
+  const btns = S.sports.filter(s => s.button)
+  let h = `<div class="sports">`
+  btns.forEach(s => {
+    const n = [...e].filter(x => x === s.id).length
+    h += `<button class="sbtn ${n ? "on" : ""}" style="${n ? `background:${s.color}` : ""}" data-add="${s.id}" data-k="${k}">
+      <span class="dot" style="background:${s.color}"></span>${esc(s.name)}${n ? `<span class="cnt">${n > 1 ? n + "×" : "✓"}</span>` : ""}</button>`
+  })
+  if (withMore) h += `<button class="sbtn more" data-more="${k}">＋ Andere Sportart</button>`
+  return h + `</div>`
+}
+function chips(k) {
+  const ids = sorted(S.days[k])
+  if (!ids.length) return `<div class="chips"><span class="empty-hint">Noch nichts eingetragen</span></div>`
+  return `<div class="chips">` + ids.map((id, i) =>
+    `<span class="chip"><span class="dot" style="background:${sport(id).color}"></span>${esc(sport(id).name)}<button class="x" data-rm="${i}" data-k="${k}" aria-label="Entfernen">✕</button></span>`).join("") + `</div>`
+}
+
+// ───────── Bereiche ─────────
+function renderHero() {
+  const t = today(), ws = weekStart(t)
+  const done = weekDaysDone(ws), n = weekStreak(), goalOk = done >= S.goal
+  let week = ""
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(ws, i), k = key(d), e = S.days[k] || ""
+    week += `<div><div class="d ${k === key(t) ? "now" : ""}">${WD[i]}</div>
+      <div class="tile ${k > key(t) ? "future" : ""} ${k === key(t) ? "today" : ""}" style="${tileStyle(e)}">${e.length > 1 ? e.length + "×" : e ? "✓" : ""}</div></div>`
+  }
+  const bars = [...Array(S.goal)].map((_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")
+  document.getElementById("hero").innerHTML = `
+    <div class="label">${FLAME(goalOk ? "var(--accent)" : "var(--text2)")}Wochen-Serie</div>
+    <div class="streak"><span class="n">${n}</span><span class="u">${n === 1 ? "Woche" : "Wochen"}</span></div>
+    <div class="goal">
+      <div class="goalbar">${bars}</div>
+      <div class="goaltext">${goalOk ? `Wochenziel geschafft – ${done} Sporttage` : `Diese Woche ${done} von ${S.goal} Tagen`}</div>
+    </div>
+    <div class="week">${week}</div>`
+}
+
+function renderToday() {
+  const k = key(today())
+  document.getElementById("today").innerHTML = `
+    <div class="label">Heute eintragen</div>
+    ${sportButtons(k, true)}
+    ${chips(k)}`
+}
+
+function renderCalendar() {
+  const t = today(), tk = key(t)
+  const first = new Date(view.y, view.m, 1), last = new Date(view.y, view.m + 1, 0)
+  const keys = Object.keys(S.days).filter(k => k.startsWith(`${view.y}-${pad(view.m + 1)}-`) && S.days[k])
+  const sessions = keys.reduce((a, k) => a + S.days[k].length, 0)
+  const canNext = new Date(view.y, view.m + 1, 1) <= t
+  let cells = WD.map(w => `<div class="h">${w}</div>`).join("")
+  for (let i = 0; i < wdi(first); i++) cells += `<div class="blank"></div>`
+  for (let d = 1; d <= last.getDate(); d++) {
+    const dt = new Date(view.y, view.m, d), k = key(dt), e = S.days[k] || ""
+    const fut = k > tk
+    cells += `<button class="tile ${e ? "has" : ""} ${fut ? "future" : ""} ${k === tk ? "today" : ""} ${k === view.sel ? "sel" : ""}"
+      style="${tileStyle(e)}" ${fut ? "disabled" : `data-sel="${k}"`}>${d}${e.length > 1 ? `<span class="n">${e.length}×</span>` : ""}</button>`
+  }
+  const sd = fromKey(view.sel)
+  document.getElementById("calendar").innerHTML = `
+    <div class="nav">
+      <div><h2>${MONTH_NAMES[view.m]} ${view.y}</h2><div class="summary">${sessions} Einheiten an ${keys.length} ${keys.length === 1 ? "Tag" : "Tagen"}</div></div>
+      <div class="arrows"><button data-month="-1" aria-label="Vorheriger Monat">‹</button><button data-month="1" ${canNext ? "" : "disabled"} aria-label="Nächster Monat">›</button></div>
+    </div>
+    <div class="cal">${cells}</div>
+    ${view.sel === tk ? `<div class="cal-hint">Tippe auf einen Tag, um nachzutragen oder zu korrigieren.</div>` : `
+    <div class="editor">
+      <div class="between"><h3>${longDate(sd)}</h3><button class="done-btn" data-sel="${tk}">Fertig</button></div>
+      ${chips(view.sel)}
+      ${sportButtons(view.sel, true)}
+    </div>`}`
+}
+
+function renderYear() {
+  const y = view.year, t = today(), tk = key(t)
+  const start = weekStart(new Date(y, 0, 1)), end = new Date(y, 11, 31)
+  let h = "", col = 0
+  for (let ws = start; ws <= end; ws = addDays(ws, 7), col++) {
+    // Monatsname über der Woche, in der der 1. liegt
+    let label = ""
+    for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (d.getDate() === 1 && d.getFullYear() === y) label = MONTHS[d.getMonth()] }
+    if (col === 0) label = "Jan"
+    h += `<div class="m">${label}</div>`
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(ws, i), k = key(d)
+      if (d.getFullYear() !== y) { h += `<div class="gap"></div>`; continue }
+      const e = S.days[k] || ""
+      h += `<div class="tile ${k > tk ? "future" : ""} ${k === tk ? "today" : ""}" style="${tileStyle(e)}"></div>`
+    }
+  }
+  const st = yearStats(y)
+  const used = Object.keys(st.bySport).sort((a, b) => order(a) - order(b))
+  const minY = Math.min(t.getFullYear() - 1, ...Object.keys(S.days).map(k => +k.slice(0, 4)))
+  document.getElementById("year").innerHTML = `
+    <div class="nav">
+      <div><h2>Jahr ${y}</h2><div class="summary">${st.sessions} Einheiten an ${st.days} Tagen</div></div>
+      <div class="arrows"><button data-year="-1" ${y > minY ? "" : "disabled"}>‹</button><button data-year="1" ${y < t.getFullYear() ? "" : "disabled"}>›</button></div>
+    </div>
+    <div class="yearwrap"><div class="year">${h}</div></div>
+    <div class="legend">${used.map(id => `<span><i style="background:${sport(id).color}"></i>${esc(sport(id).name)}</span>`).join("")}</div>`
+}
+
+function renderStats() {
+  const y = view.year, t = today()
+  const st = yearStats(y)
+  const all = Object.keys(S.days).filter(k => S.days[k])
+  const total = all.reduce((a, k) => a + S.days[k].length, 0)
+  const weeks = y === t.getFullYear() ? Math.max(1, (t - new Date(y, 0, 1)) / 864e5 / 7) : 52.14
+  const best = bestWeekStreak()
+  const sportsSorted = Object.keys(st.bySport).sort((a, b) => st.bySport[b] - st.bySport[a])
+  const maxS = Math.max(1, ...Object.values(st.bySport))
+  const mTotals = st.byMonth.map(m => Object.values(m).reduce((a, b) => a + b, 0))
+  const maxM = Math.max(1, ...mTotals)
+  const maxW = Math.max(1, ...st.byWd)
+  const years = [...new Set(all.map(k => +k.slice(0, 4)))].sort((a, b) => b - a)
+
+  const kpi = (label, v, unit = "") => `<div class="kpi"><div class="label">${label}</div><div class="v">${v}${unit ? `<small>${unit}</small>` : ""}</div></div>`
+  document.getElementById("stats").innerHTML = `
+    <div class="nav"><h2>Statistik ${y}</h2></div>
+    <div class="kpis">
+      ${kpi("Einheiten", st.sessions)}
+      ${kpi("Sporttage", st.days)}
+      ${kpi("Ø pro Woche", (st.sessions / weeks).toFixed(1).replace(".", ","))}
+      ${kpi("Längste Serie", best, best === 1 ? "Woche" : "Wochen")}
+      ${kpi("Insgesamt", total, "Einh.")}
+    </div>
+    <div class="section"><div class="label">Sportarten</div>
+      <div class="bars">${sportsSorted.length ? sportsSorted.map(id => `<div class="bar"><span>${esc(sport(id).name)}</span><span class="t"><i style="width:${st.bySport[id] / maxS * 100}%;background:${sport(id).color}"></i></span><span class="v">${st.bySport[id]}</span></div>`).join("") : `<span class="empty-hint">Noch keine Einträge</span>`}</div>
+    </div>
+    <div class="section"><div class="label">Einheiten pro Monat</div>
+      <div class="months">${st.byMonth.map((m, i) => {
+        const ids = Object.keys(m).sort((a, b) => order(b) - order(a))
+        return `<div class="c">${mTotals[i] ? `<b>${mTotals[i]}</b>` : ""}${ids.map(id => `<i style="height:${m[id] / maxM * 100}%;background:${sport(id).color}"></i>`).join("")}</div>`
+      }).join("")}</div>
+      <div class="mlabels">${MONTHS.map(m => `<span>${m}</span>`).join("")}</div>
+    </div>
+    <div class="section"><div class="label">Sporttage nach Wochentag</div>
+      <div class="bars">${WD_LONG.map((w, i) => `<div class="bar"><span>${w}</span><span class="t"><i style="width:${st.byWd[i] / maxW * 100}%;background:#e5e5ea"></i></span><span class="v">${st.byWd[i]}</span></div>`).join("")}</div>
+    </div>
+    <div class="section"><div class="label">Alle Jahre</div>
+      <div class="years">${years.map(yy => { const s2 = yearStats(yy); return `<button class="yrow" data-goyear="${yy}"><div><b>${yy}</b><br><span>${s2.days} Sporttage</span></div><b>${s2.sessions} <span>Einheiten</span></b></button>` }).join("")}</div>
+    </div>`
+}
+
+function applyTheme() {
+  const r = document.documentElement.style
+  const bg = (THEMES[S.theme] || THEMES.black)[1]
+  r.setProperty("--bg", bg)
+  r.setProperty("--card", mix(bg, "#ffffff", 0.07))
+  r.setProperty("--card2", mix(bg, "#ffffff", 0.11))
+  r.setProperty("--empty", mix(bg, "#ffffff", 0.13))
+  r.setProperty("--future", mix(bg, "#ffffff", 0.05))
+  r.setProperty("--line", mix(bg, "#ffffff", 0.16))
+  r.setProperty("--accent", S.accent)
+  r.setProperty("--tile-r", (TILES[S.tile] || TILES.round)[1])
+  document.querySelector('meta[name="theme-color"]').content = bg
+}
+function mix(a, b, t) {
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
+  const A = p(a), B = p(b)
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("")
+}
+
+function render() {
+  applyTheme()
+  const t = today()
+  document.getElementById("today-label").textContent = `${longDate(t)} · heute: ${entriesText(S.days[key(t)])}`
+  renderHero(); renderToday(); renderCalendar(); renderYear(); renderStats()
+}
+
+// ───────── Sheets ─────────
+const sheetBg = document.getElementById("sheet-bg"), sheet = document.getElementById("sheet")
+let sheetMode = null, sheetKey = null, openColor = null
+function openSheet(mode, k) { sheetMode = mode; sheetKey = k; renderSheet(); sheetBg.classList.add("show") }
+function closeSheet() { sheetBg.classList.remove("show"); sheetMode = null; openColor = null }
+sheetBg.addEventListener("click", e => { if (e.target === sheetBg) closeSheet() })
+
+function newSportId() {
+  const used = new Set([...S.sports.map(s => s.id), ...Object.keys(usage()), ...Object.keys(LEGACY)])
+  return [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"].find(c => !used.has(c))
+}
+function createSport(name) {
+  name = (name || "").trim()
+  if (!name) return null
+  const ex = allSports().find(s => s.name.toLowerCase() === name.toLowerCase())
+  if (ex) { if (ex.legacy) S.sports.push({ id: ex.id, name: ex.name, color: ex.color, button: false }); return ex.id }
+  const id = newSportId()
+  if (!id) return null
+  const taken = new Set(S.sports.map(s => s.color))
+  S.sports.push({ id, name, color: PALETTE.find(c => !taken.has(c)) || PALETTE[0], button: false })
+  save()
+  return id
+}
+
+function renderSheet() {
+  if (sheetMode === "pick") {
+    const k = sheetKey
+    const u = usage()
+    const list = allSports().slice().sort((a, b) => (b.button - a.button) || ((u[b.id] || 0) - (u[a.id] || 0)))
+    sheet.innerHTML = `
+      <button class="icon-btn close" data-close>✕</button>
+      <h2>Sport eintragen</h2><div class="summary">${longDate(fromKey(k))}</div>
+      <div class="list">
+        ${list.map(s => `<button class="item" data-add="${s.id}" data-k="${k}" data-closeafter><span class="dot" style="background:${s.color}"></span><span class="grow">${esc(s.name)}</span></button>`).join("")}
+        <div class="item"><span class="dot" style="background:var(--text3)"></span><input type="text" id="new-name" placeholder="Neue Sportart, z. B. Bouldern" enterkeyhint="done"><button class="toggle on" id="new-add">Hinzufügen</button></div>
+      </div>`
+    const inp = document.getElementById("new-name")
+    const go = () => { const id = createSport(inp.value); if (id) { add(k, id); closeSheet() } }
+    document.getElementById("new-add").onclick = go
+    inp.onkeydown = e => { if (e.key === "Enter") go() }
+    return
+  }
+  if (sheetMode === "settings") {
+    const u = usage()
+    const seg = (name, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${String(v) === String(cur) ? "on" : ""}" data-set="${name}" data-val="${v}">${l}</button>`).join("")}</div>`
+    sheet.innerHTML = `
+      <button class="icon-btn close" data-close>✕</button>
+      <h2>Einstellungen</h2><div class="summary">Wird sofort gespeichert</div>
+
+      <div class="setting"><div class="label">Sportarten</div>
+        <div class="list">
+          ${S.sports.map((s, i) => `
+            <div class="item">
+              <button class="swatch" style="background:${s.color}" data-color="${s.id}" aria-label="Farbe"></button>
+              <input type="text" value="${esc(s.name)}" data-rename="${s.id}">
+              <button class="toggle ${s.button ? "on" : ""}" data-btn="${s.id}">${s.button ? "Knopf ✓" : "Knopf"}</button>
+              <button class="toggle" data-del="${s.id}" style="color:var(--danger)">✕</button>
+            </div>
+            ${openColor === s.id ? `<div class="palette">${PALETTE.map(c => `<button class="${c === s.color ? "on" : ""}" style="background:${c}" data-pal="${c}" data-id="${s.id}"></button>`).join("")}</div>
+              <div class="item"><span class="grow" style="font-size:14px;color:var(--text2)">Eigene Farbe</span><span class="swatch" style="background:${s.color}"><input type="color" value="${s.color}" data-custom="${s.id}"></span></div>` : ""}
+          `).join("")}
+          <div class="item"><span class="dot" style="background:var(--text3)"></span><input type="text" id="set-new" placeholder="Neue Sportart …" enterkeyhint="done"><button class="toggle on" id="set-add">Hinzufügen</button></div>
+        </div>
+        <div class="summary" style="margin-top:8px">„Knopf“ = steht direkt bei „Heute eintragen“. Farbpunkt antippen = Farbe ändern.</div>
+      </div>
+
+      <div class="setting"><div class="label">Wochenziel (Sporttage pro Woche)</div>
+        ${seg("goal", [[1, "1"], [2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"]], S.goal)}</div>
+      <div class="setting"><div class="label">Hintergrund</div>
+        ${seg("theme", Object.entries(THEMES).map(([k, v]) => [k, v[0]]), S.theme)}</div>
+      <div class="setting"><div class="label">Kachelform</div>
+        ${seg("tile", Object.entries(TILES).map(([k, v]) => [k, v[0]]), S.tile)}</div>
+      <div class="setting"><div class="label">Akzentfarbe</div>
+        <div class="palette" style="margin-top:8px">${PALETTE.map(c => `<button class="${c === S.accent ? "on" : ""}" style="background:${c}" data-accent="${c}"></button>`).join("")}</div></div>
+
+      <div class="setting"><div class="label">Daten</div>
+        <button class="btn" id="export">Backup speichern</button>
+        <button class="btn" id="import">Backup / Scriptable-Daten laden</button>
+        <input type="file" id="import-file" accept=".json,application/json" style="display:none">
+        <button class="btn danger" id="reset-design">Design zurücksetzen</button>
+      </div>`
+    const nn = document.getElementById("set-new")
+    const addNew = () => { if (createSport(nn.value)) { save(); render(); renderSheet() } }
+    document.getElementById("set-add").onclick = addNew
+    nn.onkeydown = e => { if (e.key === "Enter") addNew() }
+    sheet.querySelectorAll("[data-rename]").forEach(inp => inp.onchange = () => {
+      const s = S.sports.find(x => x.id === inp.dataset.rename)
+      if (s && inp.value.trim()) { s.name = inp.value.trim(); save(); render() }
+    })
+    sheet.querySelectorAll("[data-custom]").forEach(inp => inp.oninput = () => {
+      const s = S.sports.find(x => x.id === inp.dataset.custom)
+      s.color = inp.value.toUpperCase(); save(); render(); inp.parentElement.style.background = s.color
+      sheet.querySelector(`[data-color="${s.id}"]`).style.background = s.color
+    })
+    document.getElementById("export").onclick = exportData
+    document.getElementById("import").onclick = () => document.getElementById("import-file").click()
+    document.getElementById("import-file").onchange = e => importData(e.target.files[0])
+    document.getElementById("reset-design").onclick = () => {
+      if (!confirm("Farben, Hintergrund und Kachelform zurücksetzen? Deine Einträge bleiben.")) return
+      S.theme = "black"; S.tile = "round"; S.accent = "#FF9F0A"; S.goal = 3
+      S.sports.forEach(s => { const d = DEFAULT_SPORTS.find(x => x.id === s.id); if (d) s.color = d.color })
+      save(); render(); renderSheet()
+    }
+  }
+}
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" })
+  const a = document.createElement("a")
+  a.href = URL.createObjectURL(blob)
+  a.download = `sport-tage-backup-${key(today())}.json`
+  document.body.appendChild(a); a.click(); a.remove()
+}
+function importData(file) {
+  if (!file) return
+  const r = new FileReader()
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result)
+      if (!d.days || typeof d.days !== "object") throw new Error("keine Tage")
+      if (Array.isArray(d.sports)) {
+        // Backup dieser App
+        S = { ...defaults(), ...d }
+      } else {
+        // sport-tage.json aus Scriptable: Tage zusammenführen, eigene Sportarten übernehmen
+        Object.entries(d.days).forEach(([k, v]) => { if (v && v.length > count(k)) S.days[k] = v })
+        ;(d.custom || []).forEach(c => { if (!S.sports.some(s => s.id === c.id)) S.sports.push({ id: c.id, name: c.name, color: c.color, button: false }) })
+        const des = d.design || {}
+        S.sports.forEach(s => { if (des.colors && des.colors[s.id]) s.color = des.colors[s.id]; if (des.names && des.names[s.id]) s.name = des.names[s.id] })
+        if (des.goal) S.goal = des.goal
+      }
+      save(); render(); renderSheet()
+      toast("Daten geladen ✓")
+    } catch (e) { alert("Die Datei konnte nicht gelesen werden.") }
+  }
+  r.readAsText(file)
+}
+
+// ───────── Klicks (ein Listener für alles) ─────────
+document.addEventListener("click", e => {
+  const b = e.target.closest("button")
+  if (!b) return
+  const d = b.dataset
+  if ("close" in d) return closeSheet()
+  if (d.add) { add(d.k, d.add); if ("closeafter" in d) closeSheet(); else if (sheetMode) renderSheet(); return }
+  if (d.rm !== undefined) return removeAt(d.k, +d.rm)
+  if (d.more) return openSheet("pick", d.more)
+  if (d.sel) { view.sel = d.sel; return renderCalendar() }
+  if (d.month) {
+    view.m += +d.month
+    if (view.m < 0) { view.m = 11; view.y-- }
+    if (view.m > 11) { view.m = 0; view.y++ }
+    const last = new Date(view.y, view.m + 1, 0)
+    view.sel = key(last < today() ? last : today())
+    return renderCalendar()
+  }
+  if (d.year) { view.year += +d.year; renderYear(); return renderStats() }
+  if (d.goyear) { view.year = +d.goyear; renderYear(); renderStats(); return document.getElementById("year").scrollIntoView({ behavior: "smooth" }) }
+  if (b.id === "open-settings") return openSheet("settings")
+  // Einstellungen
+  if (d.color) { openColor = openColor === d.color ? null : d.color; return renderSheet() }
+  if (d.pal) { S.sports.find(s => s.id === d.id).color = d.pal; save(); render(); return renderSheet() }
+  if (d.btn) { const s = S.sports.find(x => x.id === d.btn); s.button = !s.button; save(); render(); return renderSheet() }
+  if (d.del) {
+    const s = S.sports.find(x => x.id === d.del)
+    const n = usage()[d.del] || 0
+    if (!confirm(n ? `„${s.name}“ entfernen? Die ${n} Einträge bleiben erhalten und werden als „Sonstiges“ angezeigt.` : `„${s.name}“ entfernen?`)) return
+    S.sports = S.sports.filter(x => x.id !== d.del); save(); render(); return renderSheet()
+  }
+  if (d.set) { S[d.set] = d.set === "goal" ? +d.val : d.val; save(); render(); return renderSheet() }
+  if (d.accent) { S.accent = d.accent; save(); render(); return renderSheet() }
+})
+
+// Neuer Tag, während die App offen ist
+let lastDay = key(today())
+setInterval(() => { if (key(today()) !== lastDay) { lastDay = key(today()); render() } }, 60000)
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render() })
+
+render()
+
+</script>
+</body>
+</html>
